@@ -1,0 +1,67 @@
+apiVersion: nmstate.io/v1
+kind: NodeNetworkConfigurationPolicy
+metadata:
+  name: sno-nncp
+spec:
+  desiredState:
+    interfaces:
+    - description: Configuring internalapi vlan interface
+      ipv4:
+        address:
+        - ip: 172.17.0.10
+          prefix-length: 24
+        enabled: true
+        dhcp: false
+      ipv6:
+        enabled: false
+      name: ens10.20
+      state: up
+      type: vlan
+      vlan:
+        base-iface: ens10
+        id: 20
+    - description: Configuring storage vlan interface
+      ipv4:
+        address:
+        - ip: 172.18.0.10
+          prefix-length: 24
+        enabled: true
+        dhcp: false
+      ipv6:
+        enabled: false
+      name: ens10.22
+      state: up
+      type: vlan
+      vlan:
+        base-iface: ens10
+        id: 22
+    - description: Configuring tenant vlan interface
+      ipv4:
+        address:
+        - ip: 172.19.0.10
+          prefix-length: 24
+        enabled: true
+        dhcp: false
+      ipv6:
+        enabled: false
+      name: ens10.21
+      state: up
+      type: vlan
+      vlan:
+        base-iface: ens10
+        id: 21
+    - description: Configuring ctlplane
+      ipv4:
+        address:
+        - ip: 192.168.10.10
+          prefix-length: 24
+        enabled: true
+        dhcp: false
+      ipv6:
+        enabled: false
+      mtu: 1500
+      name: ens10
+      state: up
+      type: ethernet
+  nodeSelector:
+    kubernetes.io/hostname: sno-ctlplane-0.awezlab.local

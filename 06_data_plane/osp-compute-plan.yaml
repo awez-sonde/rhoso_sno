@@ -1,0 +1,38 @@
+# Existing lab computes (already on hypervisor as plan "rhoso"):
+#   rhoso-compute-0 / rhoso-compute-1 — shut off, 4 vCPU / 16Gi / 100Gi
+#   eth0 -> default, eth1 -> rhoso-net (matches nodeset br-osp member eth1)
+#
+# Do NOT recreate with this file unless replacing those VMs.
+# Nodeset: 05_openstack_dataplane_nodeset.yaml uses hostName rhoso-compute-0/1
+# and ansibleHost 192.168.10.100 / .101 on the rhoso-net NIC (eth1).
+#
+# Before dataplane deploy:
+#   1. Install RHEL 9 on the VMs (empty disks today) and enable SSH as root
+#   2. kcli start vm rhoso-compute-0 rhoso-compute-1
+#   3. Set ctlplane IPs on eth1: .100 / .101 (EDPM configure-network can also set them)
+#
+# Optional recreate (destroys existing):
+#   kcli delete vm rhoso-compute-0 rhoso-compute-1 -y
+#   kcli create plan -f 06_data_plane/osp-compute-plan.yaml -P plan=rhoso
+
+rhoso-compute-0:
+  image: rhel9
+  uefi: true
+  start: false
+  numcpus: 4
+  memory: 16384
+  disks: [100]
+  nets:
+  - default
+  - rhoso-net
+
+rhoso-compute-1:
+  image: rhel9
+  uefi: true
+  start: false
+  numcpus: 4
+  memory: 16384
+  disks: [100]
+  nets:
+  - default
+  - rhoso-net

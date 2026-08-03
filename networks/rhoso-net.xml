@@ -1,0 +1,37 @@
+<network>
+  <name>rhoso-net</name>
+  <metadata>
+    <kvirt:info xmlns:kvirt="kvirt">
+      <kvirt:ovs>true</kvirt:ovs>
+    </kvirt:info>
+  </metadata>
+  <forward mode='bridge'/>
+  <bridge name='rhoso-net'/>
+  <virtualport type='openvswitch'/>
+  <portgroup name='default' default='yes'/>
+  <portgroup name='vlan-20'>
+    <vlan>
+      <tag id='20'/>
+    </vlan>
+  </portgroup>
+  <portgroup name='vlan-21'>
+    <vlan>
+      <tag id='21'/>
+    </vlan>
+  </portgroup>
+  <portgroup name='vlan-22'>
+    <vlan>
+      <tag id='22'/>
+    </vlan>
+  </portgroup>
+  <portgroup name='vlan-23'>
+    <vlan>
+      <tag id='23'/>
+    </vlan>
+  </portgroup>
+  <portgroup name='vlan-24'>
+    <vlan>
+      <tag id='24'/>
+    </vlan>
+  </portgroup>
+</network>

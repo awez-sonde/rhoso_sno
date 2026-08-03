@@ -1,0 +1,45 @@
+# kcli OpenShift SNO for RHOSO lab (recreate reference)
+#
+# This repository assumes an *existing* cluster named `sno` with kubeconfig:
+#   /root/.kcli/clusters/sno/auth/kubeconfig
+# The RHOSO control plane runs ON that SNO (master+worker roles).
+#
+# To recreate a matching cluster (aligned with sno_params.yml):
+#   kcli create kube openshift --paramfile kcli-plans/rhoso-sno-openshift.yaml sno
+# Or use sno_params.yml:
+#   kcli create kube openshift --paramfile kcli-plans/sno_params.yml sno
+#
+# After install, attach rhoso-net (ens10) via 00_prereq/attach-rhoso-net.sh —
+# do not rely on extra_networks alone if the cluster already exists.
+
+cluster: sno
+domain: awezlab.local
+version: stable
+tag: '4.21'
+
+ctlplanes: 1
+workers: 0
+ctlplane_memory: 65536
+ctlplane_numcpus: 16
+disk_size: 100
+
+network: default
+network_type: OVNKubernetes
+api_ip: 192.168.122.250
+pool: default
+pull_secret: /root/openshift_pull.json
+
+# Optional when creating fresh: attach trunk at VM create time.
+# Leave unmanaged during OCP install; configure with NNCP afterward.
+# kcli SNO VMs use i440fx → ens3 (default), ens10 (rhoso-net).
+extra_networks:
+  - rhoso-net
+sno_disable_nics:
+  - ens10
+
+apps:
+  - nfs
+nfs_ip: 192.168.122.1
+nfs_network: default
+nfs_share: /home/nfs/openshift
+nfs_default_storageclass: true

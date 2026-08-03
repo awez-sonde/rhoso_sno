@@ -1,0 +1,20 @@
+--2026-08-03 12:33:43--  https://access.cdn.redhat.com/content/origin/files/sha256/fe/febcc1359fd68faceff82d7eed8d21016e022a17e9c74e0e3f9dc3a78816b2bb/rhel-9.6-x86_64-dvd.iso?user=2e8b1a1951bf126ca778fdf968ecbc36
+Resolving access.cdn.redhat.com (access.cdn.redhat.com)... 2a02:26f0:3380:1b::17c8:18d3, 2a02:26f0:3380:1b::17c8:18c3, 2.19.197.98, ...
+Connecting to access.cdn.redhat.com (access.cdn.redhat.com)|2a02:26f0:3380:1b::17c8:18d3|:443... failed: Network is unreachable.
+Connecting to access.cdn.redhat.com (access.cdn.redhat.com)|2a02:26f0:3380:1b::17c8:18c3|:443... failed: Network is unreachable.
+Connecting to access.cdn.redhat.com (access.cdn.redhat.com)|2.19.197.98|:443... connected.
+HTTP request sent, awaiting response... 302 Moved Temporarily
+Location: https://access.redhat.com/downloads/content/error?code=403&uri=/content/origin/files/sha256/fe/febcc1359fd68faceff82d7eed8d21016e022a17e9c74e0e3f9dc3a78816b2bb/rhel-9.6-x86_64-dvd.iso&client=85.93.121.125&edge=2.19.197.93&timestamp=1785753224 [following]
+--2026-08-03 12:33:44--  https://access.redhat.com/downloads/content/error?code=403&uri=/content/origin/files/sha256/fe/febcc1359fd68faceff82d7eed8d21016e022a17e9c74e0e3f9dc3a78816b2bb/rhel-9.6-x86_64-dvd.iso&client=85.93.121.125&edge=2.19.197.93&timestamp=1785753224
+Resolving access.redhat.com (access.redhat.com)... 2a02:26f0:e300::215:2168, 2a02:26f0:e300::215:2148, 23.44.215.107, ...
+Connecting to access.redhat.com (access.redhat.com)|2a02:26f0:e300::215:2168|:443... failed: Network is unreachable.
+Connecting to access.redhat.com (access.redhat.com)|2a02:26f0:e300::215:2148|:443... failed: Network is unreachable.
+Connecting to access.redhat.com (access.redhat.com)|23.44.215.107|:443... connected.
+HTTP request sent, awaiting response... 200 OK
+Length: unspecified [text/html]
+Saving to: ‘rhel-9.6-x86_64-dvd.iso?user=2e8b1a1951bf126ca778fdf968ecbc36’
+
+                  rhel-9.6-x86_64-dv     [<=>                                                                   ]       0  --.-KB/s               rhel-9.6-x86_64-dvd.iso?user=2e8b1a1     [ <=>                                                                  ]  65.44K  --.-KB/s    in 0.007s  
+
+2026-08-03 12:33:44 (8.76 MB/s) - ‘rhel-9.6-x86_64-dvd.iso?user=2e8b1a1951bf126ca778fdf968ecbc36’ saved [67009]
+

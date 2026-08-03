@@ -1,0 +1,20 @@
+cluster: sno
+domain: awezlab.local
+version: stable
+tag: '4.20'
+ctlplanes: 1
+workers: 0
+ctlplane_memory: 65536
+ctlplane_numcpus: 16
+disk_size: 100
+network: default
+api_ip: 192.168.122.250
+pool: default
+pull_secret: /root/openshift_pull.json
+network_type: OVNKubernetes
+apps:
+- nfs
+nfs_ip: 192.168.122.1
+nfs_network: default
+nfs_share: /home/nfs/openshift
+nfs_default_storageclass: true

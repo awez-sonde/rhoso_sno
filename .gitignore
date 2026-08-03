@@ -1,0 +1,26 @@
+# Secrets / credentials
+rhc_auth
+*.pem
+*id_rsa*
+nova-migration-ssh-key
+!nova-migration-ssh-key.pub
+openshift_pull.json
+pull-secret*
+pull_secret.json
+**/auth/kubeconfig
+kubeconfig*
+.kube/
+
+# Ignition / disk images (also catch browser/curl query-suffix names)
+*.ign
+*.iso
+*.iso?*
+*.ISO
+*.ISO?*
+*.qcow2
+*.img
+
+# Misc
+*.tar.gz
+__pycache__/
+.DS_Store
