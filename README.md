@@ -13,13 +13,12 @@ control plane on a Single Node OpenShift cluster, adapted from `rhoso_compact`.
 | Kubeconfig | `/root/.kcli/clusters/sno/auth/kubeconfig` |
 | OSP trunk | Second NIC `ens10` on OVS network `rhoso-net` (VLANs 20–24) |
 | Storage | NFS only on hypervisor `192.168.122.1:/home/nfs/rhoso/` (no ODF/LSO) |
-| Computes | EDPM VMs `rhoso-compute-0` / `rhoso-compute-1` on `default` + `rhoso-net` |
+| Computes | `rhoso-compute-0/1`: eth0=`rhoso-net` trunk, eth1=`external` (10.0.0.0/24) |
 
 SNO node fixed IPs on OSP nets: **`.10`** on each
 (`192.168.10.10`, `172.17.0.10`, `172.18.0.10`, `172.19.0.10`).
 
-Compute ctlplane IPs (document / configure after boot): `192.168.10.100` / `.101`
-on the rhoso-net NIC (`eth1`). Hostnames must match VMs: `rhoso-compute-0` / `rhoso-compute-1`.
+Compute ctlplane IPs: `192.168.10.100` / `.101` on **eth0** (rhoso-net). External/provider on **eth1**.
 
 ## Network table
 
@@ -27,9 +26,18 @@ on the rhoso-net NIC (`eth1`). Hostnames must match VMs: `rhoso-compute-0` / `rh
 |---------|------|------|-------------|--------------|----------|
 | ctlplane | native | 192.168.10.0/24 | 192.168.10.10 (ens10) | .80–.90 | .30–.70 |
 | internalapi | 20 | 172.17.0.0/24 | 172.17.0.10 (ens10.20) | .80–.90 | .30–.70 |
-| tenant | 21 | 172.19.0.0/24 | 172.19.0.10 (ens10.21) | — | .30–.70 |
-| storage | 22 | 172.18.0.0/24 | 172.18.0.10 (ens10.22) | — | .30–.70 |
-| external | — | 10.0.0.0/24 | NAD only (lab) | — | .60–.110 |
+| tenant | 21 | 172.19.0.0/24 | 172.19.0.10 (ens10.21) | .80–.90 | .30–.70 |
+| storage | 22 | 172.18.0.0/24 | 172.18.0.10 (ens10.22) | .80–.90 | .30–.70 |
+| external | flat | 10.0.0.0/24 | NAD (lab) | — | .60–.110 |
+
+### NIC layout (correct model)
+
+| Role | NIC 1 | NIC 2 |
+|------|-------|-------|
+| **OCP SNO** | `default` / OCP machine network | `rhoso-net` trunk (ctlplane + VLANs) |
+| **EDPM compute** | `rhoso-net` trunk (ctlplane + internalapi + storage + tenant) | `external` → `br-ex` (provider / FIPs) |
+
+There is no separate “public” VLAN in this lab — **tenant** is the overlay/tenant net; **external** is the provider/public path.
 
 ## Deploy order
 

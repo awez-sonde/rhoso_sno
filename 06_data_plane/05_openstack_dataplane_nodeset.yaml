@@ -44,6 +44,8 @@ spec:
           subnetName: subnet1
         - name: tenant
           subnetName: subnet1
+        - name: external
+          subnetName: subnet1
       edpm-compute-1:
         hostName: rhoso-compute-1
         ansible:
@@ -60,11 +62,13 @@ spec:
           subnetName: subnet1
         - name: tenant
           subnetName: subnet1
+        - name: external
+          subnetName: subnet1
   nodeTemplate:
     ansibleSSHPrivateKeySecret: dataplane-ansible-ssh-private-key-secret
     managementNetwork: ctlplane
     ansible:
-      ansibleUser: root
+      ansibleUser: cloud-user
       ansibleVarsFrom:
       - prefix: subscription_manager_
         secretRef:
@@ -91,9 +95,8 @@ spec:
             routes: {{ ctlplane_host_routes }}
             members:
             - type: interface
-              name: eth1
+              name: eth0
               mtu: {{ min_viable_mtu }}
-              # force the MAC address of the bridge to this interface
               primary: true
           {% for network in nodeset_networks if network != 'external' %}
             - type: vlan
@@ -104,6 +107,23 @@ spec:
                   {{ lookup('vars', networks_lower[network] ~ '_ip') }}/{{ lookup('vars', networks_lower[network] ~ '_cidr') }}
               routes: {{ lookup('vars', networks_lower[network] ~ '_host_routes') }}
           {% endfor %}
+          {% if 'external' in nodeset_networks %}
+          - type: ovs_bridge
+            name: br-ex
+            dns_servers: {{ ctlplane_dns_nameservers }}
+            domain: {{ dns_search_domains }}
+            use_dhcp: false
+            members:
+            - type: interface
+              name: eth1
+              mtu: 1500
+              primary: true
+            routes:
+            - ip_netmask: 0.0.0.0/0
+              next_hop: {{ external_gateway_ip | default('10.0.0.1') }}
+            addresses:
+            - ip_netmask: {{ external_ip }}/{{ external_cidr }}
+          {% endif %}
          edpm_network_config_hide_sensitive_logs: false
           #
           # These vars are for the network config templates themselves and are
@@ -131,10 +151,9 @@ spec:
          tenant_cidr: '24'
          tenant_host_routes: []
          neutron_physical_bridge_name: br-osp
-         # No dedicated external/br-ex in SNO lab — map datacentre to br-osp
-         edpm_ovn_bridge_mappings: ["datacentre:br-osp"]
-         # mgmt / public interface name (default NIC); br-osp uses eth1 (rhoso-net trunk)
-         neutron_public_interface_name: eth0
+         edpm_ovn_bridge_mappings: ["datacentre:br-ex"]
+         # eth0 = rhoso-net trunk (br-osp); eth1 = external (br-ex)
+         neutron_public_interface_name: eth1
          # edpm_nodes_validation
          edpm_nodes_validation_validate_controllers_icmp: false
          edpm_nodes_validation_validate_gateway_icmp: false

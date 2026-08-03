@@ -1,0 +1,15 @@
+<!-- External / provider network for RHOSO compute br-ex (flat 10.0.0.0/24). -->
+<network>
+  <name>external</name>
+  <forward mode='nat'>
+    <nat>
+      <port start='1024' end='65535'/>
+    </nat>
+  </forward>
+  <bridge name='virbr-ext' stp='on' delay='0'/>
+  <ip address='10.0.0.1' netmask='255.255.255.0'>
+    <dhcp>
+      <range start='10.0.0.100' end='10.0.0.200'/>
+    </dhcp>
+  </ip>
+</network>
