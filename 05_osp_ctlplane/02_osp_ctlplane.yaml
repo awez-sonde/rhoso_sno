@@ -360,7 +360,6 @@ spec:
               spec:
                 type: LoadBalancer
         replicas: 1
-      secret: osp-secret
   ironic:
     enabled: false
     template:
